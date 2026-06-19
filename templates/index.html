@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Мои записи</h2>
+    <p><a href="/filter/week">Показать записи за последнюю неделю</a></p>
+
+    {% if entries %}
+        <ul class="entry-list">
+            {% for entry in entries %}
+                <li>
+                    <h3>{{ entry.title }}</h3>
+                    <p class="date">{{ entry.date }}</p>
+                    <div class="actions">
+                        <a href="/entry/{{ entry.id }}">Читать</a>
+                        <form method="POST" action="/delete/{{ entry.id }}" style="display:inline;">
+                            <button type="submit" class="delete-btn">Удалить</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Пока нет записей. Создайте первую!</p>
+    {% endif %}
+{% endblock %}
