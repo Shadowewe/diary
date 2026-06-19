@@ -1,51 +1,29 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
     <title>Личный дневник</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Личный дневник</h1>
+    <header>
+        <h1>Личный дневник</h1>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/add">Новая запись</a>
+        </nav>
+        <form method="GET" action="/search" class="search-form">
+            <input type="text" name="q" placeholder="Поиск по заголовку..." value="{{ search_query or '' }}">
+            <button type="submit">Найти</button>
+        </form>
+    </header>
 
-    <a href="">Главная</a>
-    <a href="">Новая запис</a>
-    
-    <ul>
-    {% for task in tasks %}
-        <li>
-            {% if task.done %}
-                <s>{{ task.text }}</s>
-            {% else %}
-                {{ task.text }}
-            {% endif %}
-        </li>
-    {% endfor %}
-</ul>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 
-    <h2>Добавить задачу</h2>
-<form method="POST" action="/add">
-    <input type="text" name="task" placeholder="Новая задача" required>
-    <select name="priority">
-        <option value="высокий">Высокий</option>
-        <option value="средний" selected>Средний</option>
-        <option value="низкий">Низкий</option>
-    </select>
-    <button type="submit">Добавить</button>
-</form>
-
-<h3>Удалить все</h3>
-<form method="POST" action="/alldelete">
-    <button type="submit">Удалить</button>
-</form>
-
-<h3>Выполнить все задачи</h3>
-<form method="POST" action="/complete_all">
-    <button type="submit">Выполнить</button>
-</form>
-
-<h3>Отменить выполнение</h3>
-<form method="POST" action="/undo_all">
-    <button type="submit">Отменить</button>
-</form>
-
+    <footer>
+        <p>Автор: Студент</p>
+    </footer>
 </body>
 </html>
